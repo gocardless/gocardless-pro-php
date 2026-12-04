@@ -1,6 +1,12 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 8.23.1 (2026-12-04)
+
+### Fixes
+
+- Correct Payer Name Verification wording for Collect bank account details and Bank Details Lookups, and document sandbox behaviour
+
 ## 8.23.0 (2026-11-17)
 
 ### Features
