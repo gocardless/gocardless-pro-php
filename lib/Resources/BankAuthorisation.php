@@ -28,7 +28,7 @@ class BankAuthorisation extends BaseResource
     protected $model_name = "BankAuthorisation";
 
     /**
-     * Type of authorisation, can be either 'mandate' or 'payment'.
+     * Type of authorisation, can be 'mandate', 'payment' or 'ais'.
      */
     protected $authorisation_type;
 
