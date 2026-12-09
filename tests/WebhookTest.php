@@ -47,6 +47,28 @@ class WebhookTest extends TestCase
         Webhook::parse($this->request_body, $signature_header, $this->webhook_endpoint_secret);
     }
 
+    public function testParseWithMissingSignatureHeader()
+    {
+        $this->expectException('\GoCardlessPro\Core\Exception\InvalidSignatureException');
+
+        Webhook::parse($this->request_body, null, $this->webhook_endpoint_secret);
+    }
+
+    public function testParseWithNonAsciiSignatureHeader()
+    {
+        $this->expectException('\GoCardlessPro\Core\Exception\InvalidSignatureException');
+
+        Webhook::parse($this->request_body, "caf\u{e9}", $this->webhook_endpoint_secret);
+    }
+
+    public function testParseWithEmptySecret()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $forged_signature = hash_hmac("sha256", $this->request_body, "");
+        Webhook::parse($this->request_body, $forged_signature, "");
+    }
+
     public function testIsSignatureValidWithValidSignature()
     {
         $signature_header = "2693754819d3e32d7e8fcb13c729631f316c6de8dc1cf634d6527f1c07276e7e";
