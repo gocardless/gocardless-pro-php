@@ -18,7 +18,7 @@ class Webhook
      * objects representing each event included in the webhook.
      *
      * @param string $request_body the request body
-     * @param string $signature_header the signature included in the request, found in the
+     * @param string|null $signature_header the signature included in the request, found in the
      *     `Webhook-Signature` header
      * @param string $webhook_endpoint_secret the webhook endpoint secret for your webhook
      *     endpoint, as configured in your GoCardless Dashboard
@@ -44,7 +44,7 @@ class Webhook
      * webhook ID from the meta field.
      *
      * @param string $request_body the request body
-     * @param string $signature_header the signature included in the request, found in the
+     * @param string|null $signature_header the signature included in the request, found in the
      *     `Webhook-Signature` header
      * @param string $webhook_endpoint_secret the webhook endpoint secret for your webhook
      *     endpoint, as configured in your GoCardless Dashboard
@@ -73,14 +73,24 @@ class Webhook
      * the signature included in the `Webhook-Signature` header.
      *
      * @param string $request_body the request body
-     * @param string $signature_header the signature included in the request, found in the
+     * @param string|null $signature_header the signature included in the request, found in the
      *     `Webhook-Signature` header
      * @param string $webhook_endpoint_secret the webhook endpoint secret for your webhook
      *     endpoint, as configured in your GoCardless Dashboard
      * @return boolean whether the webhook's signature is valid
+     * @throws \InvalidArgumentException if the webhook endpoint secret is empty
      */
     public static function isSignatureValid($request_body, $signature_header, $webhook_endpoint_secret)
     {
+        if ($webhook_endpoint_secret === '') {
+            throw new \InvalidArgumentException('webhook_endpoint_secret must not be empty');
+        }
+
+        if (!is_string($signature_header)) {
+            // A missing `Webhook-Signature` header is null, and hash_equals throws on it
+            return false;
+        }
+
         $computed_signature = hash_hmac("sha256", $request_body, $webhook_endpoint_secret);
         return hash_equals($computed_signature, $signature_header);
     }
