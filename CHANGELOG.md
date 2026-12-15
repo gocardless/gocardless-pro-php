@@ -1,6 +1,12 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 8.24.2 (2026-12-15)
+
+### Fixes
+
+- Clarify which schemes support custom payment references, and that extra `redirect_uri` query parameters on bank authorisations are internal
+
 ## 8.24.1 (2026-12-09)
 
 ### Fixes
