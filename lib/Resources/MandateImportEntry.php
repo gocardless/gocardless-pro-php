@@ -14,6 +14,7 @@ namespace GoCardlessPro\Resources;
  *
  * @property-read mixed $created_at
  * @property-read mixed $links
+ * @property-read mixed $mandate_reference
  * @property-read mixed $processing_errors
  * @property-read mixed $record_identifier
  */
@@ -32,6 +33,15 @@ class MandateImportEntry extends BaseResource
      * Related resources
      */
     protected $links;
+
+    /**
+     * The reference of the mandate which was created when the mandate import
+     * was processed.
+     * Use it, together with <code>links[mandate]</code>, to match each entry to
+     * its new GoCardless mandate.
+     * <code>null</code> if the entry has not been processed successfully.
+     */
+    protected $mandate_reference;
 
     /**
      * Per-resource processing errors

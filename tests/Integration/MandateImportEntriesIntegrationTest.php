@@ -36,6 +36,10 @@ class MandateImportEntriesIntegrationTest extends IntegrationTestBase
             $this->assertEquals($body->links, $response->links);
         }
 
+        if (property_exists($body, 'mandate_reference')) {
+            $this->assertEquals($body->mandate_reference, $response->mandate_reference);
+        }
+
         if (property_exists($body, 'processing_errors')) {
             $this->assertEquals($body->processing_errors, $response->processing_errors);
         }
@@ -80,6 +84,10 @@ class MandateImportEntriesIntegrationTest extends IntegrationTestBase
 
             if (isset($body[$num]->links)) {
                 $this->assertEquals($body[$num]->links, $record->links);
+            }
+
+            if (isset($body[$num]->mandate_reference)) {
+                $this->assertEquals($body[$num]->mandate_reference, $record->mandate_reference);
             }
 
             if (isset($body[$num]->processing_errors)) {
