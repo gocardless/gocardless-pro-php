@@ -101,6 +101,16 @@ class ScenarioSimulatorsService extends BaseService
  to <code>submitted</code>, without proceeding any further.
  It must start in the <code>pending_submission</code>
  state.</li>
+ <li><code>payment_held_for_screening</code>: Simulates
+ GoCardless pausing a payment because we need your
+ customer's date of birth. The payment is put on hold and a
+ <code>request_for_information_required</code> event is
+ sent, so you can test how your integration asks for and
+ submits it. The payment must start in the
+ <code>pending_submission</code> state, and its customer
+ must not already have a date of birth. Send the date of
+ birth with <code>POST /customers/{id}/date_of_birth</code>
+ to answer the request.</li>
  <li><code>mandate_activated</code>: Transitions a mandate
  through to <code>activated</code>, having been submitted to
  the banks and set up successfully. It must start in the
@@ -200,6 +210,16 @@ class ScenarioSimulatorsService extends BaseService
  <li><code>refund_returned</code>: Transitions a refund to
  <code>refund_returned</code>. The refund must start in
  <code>pending_submission</code>.</li>
+ <li><code>refund_held_for_screening</code>: Simulates
+ GoCardless pausing a refund because we need your customer's
+ date of birth. The refund is put on hold and a
+ <code>request_for_information_required</code> event is
+ sent, so you can test how your integration asks for and
+ submits it. The refund must start in the
+ <code>pending_submission</code> state, and its customer
+ must not already have a date of birth. Send the date of
+ birth with <code>POST /customers/{id}/date_of_birth</code>
+ to answer the request.</li>
  <li><code>payout_bounced</code>: Transitions a payout to
  <code>bounced</code>. It must start in the
  <code>paid</code> state.</li>
