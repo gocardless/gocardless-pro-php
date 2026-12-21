@@ -1,6 +1,14 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 8.27.0 (2026-12-21)
+
+### Features
+
+#### Add `pending_migration` mandate status
+
+Mandates migrated to GoCardless now have the status `pending_migration` while they wait for submission. You can filter for them with `GET /mandates?status=pending_migration`.
+
 ## 8.26.0 (2026-12-18)
 
 ### Features
