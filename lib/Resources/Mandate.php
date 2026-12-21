@@ -147,6 +147,8 @@ class Mandate extends BaseResource
      * signed by the second customer</li>
      * <li><code>pending_submission</code>: the mandate has not yet been
      * submitted to the customer's bank</li>
+     * <li><code>pending_migration</code>: the mandate has been migrated to
+     * GoCardless and is waiting submission</li>
      * <li><code>submitted</code>: the mandate has been submitted to the
      * customer's bank but has not been processed yet</li>
      * <li><code>active</code>: the mandate has been successfully set up by the
